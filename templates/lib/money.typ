@@ -24,3 +24,8 @@
 
   symbol + " " + (if negative { "-" } else { "" }) + groups.join(",") + "." + rem-str
 }
+
+/// A line amount or a bill total: "Free" when it comes to nothing.
+#let format-amount(cents, symbol: "Rs.") = {
+  if cents == 0 { "Free" } else { format-money(cents, symbol: symbol) }
+}

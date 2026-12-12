@@ -1,6 +1,6 @@
 // Credit Note — plain example. Input contract: the sibling .schema.json
 // (worked example in the sibling .json). A4 portrait.
-#import "../lib/money.typ": format-money
+#import "../lib/money.typ": format-money, format-amount
 
 // Defaults keep a partial payload compiling; the schema still guards real calls.
 #let data = (creditNoteNumber: "", formattedDate: "", cashierName: "", noReceipt: false, isManagerOverride: false, items: (), refundCashCents: 0, balanceReductionCents: 0, refundBreakdown: (), shopIsVatRegistered: false, shopAddressLines: ()) + sys.inputs
@@ -46,7 +46,7 @@
     item.condition,
     str(item.quantity),
     format-money(item.unitPriceCents),
-    format-money(item.totalCents),
+    format-amount(item.totalCents),
   )).flatten(),
 )
 

@@ -1,6 +1,6 @@
 // Quotation — plain example. Input contract: the sibling .schema.json
 // (worked example in the sibling .json). A4 portrait. A priced offer, not a bill.
-#import "../lib/money.typ": format-money
+#import "../lib/money.typ": format-money, format-amount
 
 // Defaults keep a partial payload compiling; the schema still guards real calls.
 #let data = (quotationNumber: "", formattedDate: "", validUntil: "", isCancelled: false, items: (), subtotalCents: 0, discountCents: 0, totalCents: 0, amountInWords: "", shopAddressLines: ()) + sys.inputs
@@ -46,17 +46,17 @@
     str(item.quantity),
     format-money(item.unitPriceCents),
     format-money(item.discountCents),
-    format-money(item.totalCents),
+    format-amount(item.totalCents),
   )).flatten(),
 )
 
 #align(right)[
   Subtotal: #format-money(data.subtotalCents) \
   #if data.discountCents > 0 [Discount: -#format-money(data.discountCents) \ ]
-  *Total: #format-money(data.totalCents)*
+  *Total: #format-amount(data.totalCents)*
 ]
 
-#if opt("amountInWords") != none [#emph(data.amountInWords)]
+#if data.totalCents != 0 and opt("amountInWords") != none [#emph(data.amountInWords)]
 #if opt("notes") != none [ \ *Notes:* #data.notes]
 #if opt("terms") != none [ \ *Terms:* #data.terms]
 #if opt("preparedBy") != none [ \ Prepared by: #data.preparedBy]

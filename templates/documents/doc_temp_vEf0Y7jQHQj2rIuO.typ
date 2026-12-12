@@ -4,7 +4,7 @@
 // `logoUrl` (http(s) URL or data:image URI) is resolved by the server, which
 // sets `logo` to a local image filename before compiling; leave `logo` unset
 // in the payload. `logoWidth` is in pt.
-#import "../lib/money.typ": format-money
+#import "../lib/money.typ": format-money, format-amount
 #import "../lib/qrcode.typ": qrcode
 
 // Defaults keep a partial payload compiling; the schema still guards real calls.
@@ -67,31 +67,34 @@
     str(item.quantity),
     format-money(item.unitPriceCents),
     format-money(item.discountCents),
-    format-money(item.totalCents),
+    format-amount(item.totalCents),
   )).flatten(),
 )
 
 #align(right)[
   Subtotal: #format-money(data.subtotalCents) \
   #if data.discountCents > 0 [Discount: -#format-money(data.discountCents) \ ]
-  *Total: #format-money(data.totalCents)* \
-  #text(size: 8.5pt, data.amountInWords)
+  *Total: #format-amount(data.totalCents)* \
+  #if data.totalCents != 0 { text(size: 8.5pt, data.amountInWords) }
 ]
 
-*Payment:* #data.paymentMethod
-#if opt("cardLast4") != none [(card \*\*\*\* #data.cardLast4)]
-#if opt("cardRef") != none [ref #data.cardRef]
-#if data.tenderedAmountCents > 0 [ \ Tendered: #format-money(data.tenderedAmountCents)]
-#if data.isCredit {
-  if opt("amountPaidCents") != none [ \ Paid: #format-money(data.amountPaidCents)]
-  if opt("balanceDueCents") != none [ \ *Balance due: #format-money(data.balanceDueCents)*]
-  if opt("dueDate") != none [ \ Pay by: #data.dueDate]
-}
+// A free sale takes no money, so there is no payment or bank detail to list.
+#if data.totalCents != 0 [
+  *Payment:* #data.paymentMethod
+  #if opt("cardLast4") != none [(card \*\*\*\* #data.cardLast4)]
+  #if opt("cardRef") != none [ref #data.cardRef]
+  #if data.tenderedAmountCents > 0 [ \ Tendered: #format-money(data.tenderedAmountCents)]
+  #if data.isCredit {
+    if opt("amountPaidCents") != none [ \ Paid: #format-money(data.amountPaidCents)]
+    if opt("balanceDueCents") != none [ \ *Balance due: #format-money(data.balanceDueCents)*]
+    if opt("dueDate") != none [ \ Pay by: #data.dueDate]
+  }
 
-#if data.showBankDetails [
-  #v(6pt)
-  *Bank details:* #data.at("bankName", default: "") #data.at("bankBranch", default: "") \
-  #data.at("accountName", default: "") — #data.at("accountNumber", default: "")
+  #if data.showBankDetails [
+    #v(6pt)
+    *Bank details:* #data.at("bankName", default: "") #data.at("bankBranch", default: "") \
+    #data.at("accountName", default: "") — #data.at("accountNumber", default: "")
+  ]
 ]
 #if opt("notes") != none [#v(6pt) *Notes:* #data.notes]
 #if opt("warrantyText") != none or has-warranty [

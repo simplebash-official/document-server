@@ -1,7 +1,7 @@
 // Thermal Receipt — plain example. Input contract: the sibling .schema.json
 // (worked example in the sibling .json). 58 mm or 80 mm roll via paperWidthMm.
 #import "../lib/codes.typ": barcode
-#import "../lib/money.typ": format-money
+#import "../lib/money.typ": format-money, format-amount
 #import "../lib/qrcode.typ": qrcode
 
 // Defaults keep a partial payload compiling; the schema still guards real calls.
@@ -37,28 +37,31 @@ Cashier: #data.cashierName
 
 #for item in data.items [
   #item.name \
-  #row[#item.quantity x #format-money(item.unitPriceCents)][#format-money(item.totalCents)]
+  #row[#item.quantity x #format-money(item.unitPriceCents)][#format-amount(item.totalCents)]
   #if item.discountCents > 0 [#row[Discount][-#format-money(item.discountCents)]]
   #for w in line-warranties(item) [#warranty-note(w) \ ]
 ]
 #line(length: 100%)
 #row[Subtotal][#format-money(data.subtotalCents)]
 #if data.discountCents > 0 [#row[Discount][-#format-money(data.discountCents)]]
-#row[*TOTAL*][*#format-money(data.totalCents)*]
+#row[*TOTAL*][*#format-amount(data.totalCents)*]
 #line(length: 100%)
 
-#row[Payment][#upper(data.paymentMethod)]
-#if opt("tenderedAmountCents") != none [#row[Tendered][#format-money(data.tenderedAmountCents)]]
-#if opt("changeDueCents") != none [#row[Change][#format-money(data.changeDueCents)]]
-#if opt("cardLast4") != none [#row[Card][\*\*\*\* #data.cardLast4]]
-#for split in data.at("splitPayments", default: ()) [
-  #row[#upper(split.method)][#format-money(split.amountCents)]
+// A free sale takes no money, so there is no payment to list.
+#if data.totalCents != 0 [
+  #row[Payment][#upper(data.paymentMethod)]
+  #if opt("tenderedAmountCents") != none [#row[Tendered][#format-money(data.tenderedAmountCents)]]
+  #if opt("changeDueCents") != none [#row[Change][#format-money(data.changeDueCents)]]
+  #if opt("cardLast4") != none [#row[Card][\*\*\*\* #data.cardLast4]]
+  #for split in data.at("splitPayments", default: ()) [
+    #row[#upper(split.method)][#format-money(split.amountCents)]
+  ]
+  #if data.isCredit {
+    if opt("amountPaidCents") != none [#row[Paid][#format-money(data.amountPaidCents)]]
+    if opt("balanceDueCents") != none [#row[*Balance due*][*#format-money(data.balanceDueCents)*]]
+    if opt("dueDate") != none [#row[Pay by][#data.dueDate]]
+  }
 ]
-#if data.isCredit {
-  if opt("amountPaidCents") != none [#row[Paid][#format-money(data.amountPaidCents)]]
-  if opt("balanceDueCents") != none [#row[*Balance due*][*#format-money(data.balanceDueCents)*]]
-  if opt("dueDate") != none [#row[Pay by][#data.dueDate]]
-}
 
 #v(4pt)
 #align(center)[
