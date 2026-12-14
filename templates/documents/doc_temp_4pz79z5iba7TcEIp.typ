@@ -2,6 +2,7 @@
 // (worked example in the sibling .json). 58 mm or 80 mm roll via paperWidthMm.
 #import "../lib/codes.typ": barcode
 #import "../lib/money.typ": format-money, format-amount
+#import "../lib/job-rows.typ": job-rows, line-level-warranties
 #import "../lib/qrcode.typ": qrcode
 
 // Defaults keep a partial payload compiling; the schema still guards real calls.
@@ -37,9 +38,10 @@ Cashier: #data.cashierName
 
 #for item in data.items [
   #item.name \
+  #job-rows(item, money: c => format-amount(c), size: 7.5pt, warranty: w => warranty-note(w + (subject: "")))
   #row[#item.quantity x #format-money(item.unitPriceCents)][#format-amount(item.totalCents)]
   #if item.discountCents > 0 [#row[Discount][-#format-money(item.discountCents)]]
-  #for w in line-warranties(item) [#warranty-note(w) \ ]
+  #for w in line-level-warranties(item) [#warranty-note(w) \ ]
 ]
 #line(length: 100%)
 #row[Subtotal][#format-money(data.subtotalCents)]

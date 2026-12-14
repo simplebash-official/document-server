@@ -68,6 +68,7 @@
           "unitPriceCents": { "type": "integer" },
           "discountCents": { "type": "integer" },
           "totalCents": { "type": "integer" },
+          "jobItems": {"type": "array", "description": "Optional: the services and items of an itemised repair or print line, printed under it. Absent on a one-line job and on every other line.", "items": {"type": "object", "additionalProperties": true, "required": ["key", "description", "quantity", "unitPriceCents", "discountCents"], "properties": {"key": {"type": "string"}, "description": {"type": "string"}, "quantity": {"type": "integer", "minimum": 1}, "unitPriceCents": {"type": "integer"}, "discountCents": {"type": "integer"}}}},
           "warranties": {
             "type": "array",
             "description": "Optional: this line's warranties (one per serial or repair item). A document with any prints a QR code of invoiceNumber, which the warranty lookup accepts.",
@@ -76,6 +77,7 @@
               "additionalProperties": true,
               "required": ["number", "subject", "coverageLabel", "validUntil", "terms"],
               "properties": {
+              "jobItemKey": {"type": "string", "description": "Optional: the key of the jobItems row this warranty belongs under."},
                 "number": { "type": "string", "description": "WTY-000001" },
                 "subject": { "type": "string", "description": "Which unit or work it covers when a line has several: the serial, or the repair work; \"\" otherwise." },
                 "coverageLabel": { "type": "string", "description": "12 months, 1 year, Lifetime." },

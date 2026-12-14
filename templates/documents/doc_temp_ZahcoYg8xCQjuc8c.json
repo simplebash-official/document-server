@@ -41,7 +41,24 @@
           "subject": "Screen replacement (iPhone 14)",
           "coverageLabel": "3 months",
           "validUntil": "16 Nov 2026",
-          "terms": "Covers the new screen. Drops and liquid damage are not covered."
+          "terms": "Covers the new screen. Drops and liquid damage are not covered.",
+          "jobItemKey": "rit_sample1"
+        }
+      ],
+      "jobItems": [
+        {
+          "key": "rit_sample1",
+          "description": "Replace display assembly",
+          "quantity": 1,
+          "unitPriceCents": 566666,
+          "discountCents": 50000
+        },
+        {
+          "key": "rit_sample2",
+          "description": "Battery change and internal cleaning",
+          "quantity": 1,
+          "unitPriceCents": 283334,
+          "discountCents": 0
         }
       ]
     }
@@ -66,7 +83,10 @@
   "shopBusinessRegNo": "PV 00123456",
   "shopVatNo": "",
   "shopIsVatRegistered": false,
-  "shopAddressLines": ["123 Galle Road", "Colombo 04"],
+  "shopAddressLines": [
+    "123 Galle Road",
+    "Colombo 04"
+  ],
   "shopPrimaryPhone": "011 234 5678",
   "shopSecondaryPhone": ""
 }

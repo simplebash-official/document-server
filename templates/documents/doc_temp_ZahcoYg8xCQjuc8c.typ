@@ -5,6 +5,7 @@
 // sets `logo` to a local image filename before compiling; leave `logo` unset
 // in the payload. `logoWidth` is in pt.
 #import "../lib/money.typ": format-money, format-amount
+#import "../lib/job-rows.typ": job-rows, line-level-warranties
 #import "../lib/qrcode.typ": qrcode
 
 // Defaults keep a partial payload compiling; the schema still guards real calls.
@@ -63,7 +64,8 @@
   table.header[*Item*][*Qty*][*Unit*][*Discount*][*Total*],
   ..data.items.map(item => (
     [#item.name #if item.at("sku", default: none) != none [\ #text(size: 8pt, item.sku)]
-      #for w in line-warranties(item) [\ #warranty-note(w)]],
+      #job-rows(item, money: c => format-amount(c), size: 8pt, warranty: w => warranty-note(w + (subject: "")))
+      #for w in line-level-warranties(item) [\ #warranty-note(w)]],
     str(item.quantity),
     format-money(item.unitPriceCents),
     format-money(item.discountCents),
