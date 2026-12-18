@@ -1,0 +1,52 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="340" viewBox="0 0 1280 340" role="img">
+<style>text{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI','Noto Sans',Helvetica,Arial,sans-serif}.mono{font-family:ui-monospace,SFMono-Regular,'SF Mono',Menlo,Consolas,monospace}
+.rise{animation:rise .9s ease-out both}
+.chip{animation:rise .9s ease-out both;animation-delay:.25s}
+@keyframes rise{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+
+.jl{opacity:0;animation:type 7s ease-out infinite}
+.j0{animation-delay:.2s}.j1{animation-delay:.5s}.j2{animation-delay:.8s}.j3{animation-delay:1.1s}.j4{animation-delay:1.4s}
+.arrow{animation:nudge 1.4s ease-in-out infinite alternate}
+.paper{animation:print 7s ease-out infinite;transform-origin:365px 6px}
+.bar{transform-box:fill-box;transform-origin:bottom;animation:grow 7s ease-out infinite}
+@keyframes type{0%{opacity:0}6%,85%{opacity:1}95%,100%{opacity:0}}
+@keyframes nudge{from{transform:translateX(-4px)}to{transform:translateX(4px)}}
+@keyframes print{0%,20%{clip-path:inset(0 0 100% 0)}45%,90%{clip-path:inset(0 0 0 0)}100%{clip-path:inset(0 0 100% 0)}}
+@keyframes grow{0%,40%{transform:scaleY(0)}55%,90%{transform:scaleY(1)}100%{transform:scaleY(0)}}</style>
+
+<defs>
+  <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#0d1117"/><stop offset="1" stop-color="#151b23"/></linearGradient>
+  <radialGradient id="glow" cx=".78" cy=".45" r=".55"><stop offset="0" stop-color="#0ca678" stop-opacity="0.35"/><stop offset="1" stop-color="#0ca678" stop-opacity="0"/></radialGradient>
+  <linearGradient id="ac" x1="0" x2="1"><stop offset="0" stop-color="#0ca678"/><stop offset="1" stop-color="#74b816"/></linearGradient>
+  <pattern id="grid" width="28" height="28" patternUnits="userSpaceOnUse"><path d="M28 0H0V28" fill="none" stroke="#3d444d" stroke-opacity=".45" stroke-width=".6"/></pattern>
+  <clipPath id="clip"><rect width="1280" height="340" rx="22"/></clipPath>
+</defs>
+<g clip-path="url(#clip)">
+  <rect width="1280" height="340" fill="url(#bg)"/>
+  <rect width="1280" height="340" fill="url(#grid)" opacity=".55"/>
+  <rect width="1280" height="340" fill="url(#glow)"/>
+  <rect x="0" y="0" width="1280" height="5" fill="url(#ac)"/>
+</g>
+<rect x=".5" y=".5" width="1279" height="339" rx="22" fill="none" stroke="#3d444d"/>
+<g class="rise">
+  <rect x="64" y="58" width="34" height="34" rx="9" fill="url(#ac)"/>
+  <g transform="translate(69 63) scale(1)" fill="none" stroke="#fff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M14 3v4a1 1 0 0 0 1 1h4"/><path d="M17 21H7a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h7l5 5v11a2 2 0 0 1-2 2z"/><path d="M9 13h6M9 17h6"/></g>
+  <text x="110" y="82" font-size="17" font-weight="600" fill="#9198a1">SimpleBash POS</text>
+  <text x="64" y="160" font-size="64" font-weight="800" fill="#f0f6fc" letter-spacing="-1.5">document-server</text>
+  <text x="66" y="214" font-size="21" fill="#9198a1">JSON in, PDF out · Rust · Typst · barcodes &amp; QR</text>
+</g>
+<g class="chip"><rect x="64" y="262" width="149.6" height="30" rx="15" fill="#0ca678" fill-opacity="0.18" stroke="#0ca678" stroke-opacity=".35"/><text x="138.8" y="282" font-size="13" font-weight="600" fill="#e6edf3" text-anchor="middle">Typst in-process</text></g><g class="chip"><rect x="223.6" y="262" width="111.6" height="30" rx="15" fill="#0ca678" fill-opacity="0.18" stroke="#0ca678" stroke-opacity=".35"/><text x="279.4" y="282" font-size="13" font-weight="600" fill="#e6edf3" text-anchor="middle">JSON Schema</text></g><g class="chip"><rect x="345.2" y="262" width="157.2" height="30" rx="15" fill="#0ca678" fill-opacity="0.18" stroke="#0ca678" stroke-opacity=".35"/><text x="423.79999999999995" y="282" font-size="13" font-weight="600" fill="#e6edf3" text-anchor="middle">Versioned designs</text></g><g class="chip"><rect x="512.4" y="262" width="119.19999999999999" height="30" rx="15" fill="#0ca678" fill-opacity="0.18" stroke="#0ca678" stroke-opacity=".35"/><text x="572" y="282" font-size="13" font-weight="600" fill="#e6edf3" text-anchor="middle">SVG barcodes</text></g>
+<g transform="translate(790 30)">
+<rect x="0" y="20" width="226" height="220" rx="14" fill="#151b23" stroke="#3d444d"/>
+<text x="16" y="50" font-size="13" class="mono" fill="#0ca678">{</text>
+<text x="30" y="76" font-size="11.5" class="mono jl j0"><tspan fill="#f0f6fc">"invoiceNo"</tspan><tspan fill="#9198a1">: </tspan><tspan fill="#0ca678">"INV-000023"</tspan></text><text x="30" y="102" font-size="11.5" class="mono jl j1"><tspan fill="#f0f6fc">"total"</tspan><tspan fill="#9198a1">: </tspan><tspan fill="#0ca678">7720000</tspan></text><text x="30" y="128" font-size="11.5" class="mono jl j2"><tspan fill="#f0f6fc">"items"</tspan><tspan fill="#9198a1">: </tspan><tspan fill="#0ca678">[ … ]</tspan></text><text x="30" y="154" font-size="11.5" class="mono jl j3"><tspan fill="#f0f6fc">"shop"</tspan><tspan fill="#9198a1">: </tspan><tspan fill="#0ca678">{ … }</tspan></text><text x="30" y="180" font-size="11.5" class="mono jl j4"><tspan fill="#f0f6fc">"paper"</tspan><tspan fill="#9198a1">: </tspan><tspan fill="#0ca678">"80mm"</tspan></text>
+<text x="16" y="216" font-size="13" class="mono" fill="#0ca678">}</text>
+<g class="arrow"><path d="M236 130h22" stroke="url(#ac)" stroke-width="4" stroke-linecap="round"/><path d="M252 120l12 10-12 10" fill="none" stroke="#74b816" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/></g>
+<g class="paper" transform="translate(16 0)"><path d="M270 6h190v262l-10-8-10 8-10-8-10 8-10-8-10 8-10-8-10 8-10-8-10 8-10-8-10 8-10-8-10 8-10-8-10 8-10-8-10 8-10-8z" fill="#fff" stroke="#3d444d"/>
+<text x="365" y="34" font-size="14" font-weight="800" fill="#1f2328" text-anchor="middle">Hillside Tech &amp; Print</text>
+<rect x="286" y="52" width="120" height="7" rx="3.5" fill="#d0d7de"/><rect x="400" y="52" width="28" height="7" rx="3.5" fill="#adb5bd"/><rect x="286" y="72" width="96" height="7" rx="3.5" fill="#d0d7de"/><rect x="400" y="72" width="28" height="7" rx="3.5" fill="#adb5bd"/><rect x="286" y="92" width="132" height="7" rx="3.5" fill="#d0d7de"/><rect x="400" y="92" width="28" height="7" rx="3.5" fill="#adb5bd"/><rect x="286" y="112" width="80" height="7" rx="3.5" fill="#d0d7de"/><rect x="400" y="112" width="28" height="7" rx="3.5" fill="#adb5bd"/>
+<line x1="286" y1="138" x2="444" y2="138" stroke="#adb5bd" stroke-dasharray="3 3"/>
+<text x="286" y="162" font-size="13" font-weight="800" fill="#1f2328">TOTAL</text><text x="444" y="162" font-size="13" font-weight="800" fill="#1f2328" text-anchor="end">Rs. 77,200.00</text>
+<rect x="300" y="182" width="2" height="44" fill="#1f2328" class="bar" style="animation-delay:0.00s"/><rect x="304.2" y="182" width="1" height="44" fill="#1f2328" class="bar" style="animation-delay:0.06s"/><rect x="307.4" y="182" width="3" height="44" fill="#1f2328" class="bar" style="animation-delay:0.12s"/><rect x="312.59999999999997" y="182" width="1" height="44" fill="#1f2328" class="bar" style="animation-delay:0.18s"/><rect x="315.79999999999995" y="182" width="2" height="44" fill="#1f2328" class="bar" style="animation-delay:0.24s"/><rect x="319.99999999999994" y="182" width="1" height="44" fill="#1f2328" class="bar" style="animation-delay:0.30s"/><rect x="323.19999999999993" y="182" width="1" height="44" fill="#1f2328" class="bar" style="animation-delay:0.36s"/><rect x="326.3999999999999" y="182" width="3" height="44" fill="#1f2328" class="bar" style="animation-delay:0.42s"/><rect x="331.5999999999999" y="182" width="2" height="44" fill="#1f2328" class="bar" style="animation-delay:0.48s"/><rect x="335.7999999999999" y="182" width="1" height="44" fill="#1f2328" class="bar" style="animation-delay:0.54s"/><rect x="338.9999999999999" y="182" width="3" height="44" fill="#1f2328" class="bar" style="animation-delay:0.60s"/><rect x="344.1999999999999" y="182" width="1" height="44" fill="#1f2328" class="bar" style="animation-delay:0.66s"/><rect x="347.39999999999986" y="182" width="2" height="44" fill="#1f2328" class="bar" style="animation-delay:0.72s"/><rect x="351.59999999999985" y="182" width="2" height="44" fill="#1f2328" class="bar" style="animation-delay:0.78s"/><rect x="355.79999999999984" y="182" width="1" height="44" fill="#1f2328" class="bar" style="animation-delay:0.84s"/><rect x="358.99999999999983" y="182" width="3" height="44" fill="#1f2328" class="bar" style="animation-delay:0.90s"/><rect x="364.1999999999998" y="182" width="1" height="44" fill="#1f2328" class="bar" style="animation-delay:0.96s"/><rect x="367.3999999999998" y="182" width="2" height="44" fill="#1f2328" class="bar" style="animation-delay:1.02s"/><rect x="371.5999999999998" y="182" width="1" height="44" fill="#1f2328" class="bar" style="animation-delay:1.08s"/><rect x="374.7999999999998" y="182" width="3" height="44" fill="#1f2328" class="bar" style="animation-delay:1.14s"/><rect x="379.9999999999998" y="182" width="2" height="44" fill="#1f2328" class="bar" style="animation-delay:1.20s"/><rect x="384.19999999999976" y="182" width="1" height="44" fill="#1f2328" class="bar" style="animation-delay:1.26s"/><rect x="387.39999999999975" y="182" width="2" height="44" fill="#1f2328" class="bar" style="animation-delay:1.32s"/><rect x="391.59999999999974" y="182" width="1" height="44" fill="#1f2328" class="bar" style="animation-delay:1.38s"/><rect x="394.7999999999997" y="182" width="3" height="44" fill="#1f2328" class="bar" style="animation-delay:1.44s"/>
+</g></g>
+</svg>

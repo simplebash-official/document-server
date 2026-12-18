@@ -1,0 +1,58 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1222" height="484" viewBox="0 0 1222 484" role="img">
+<style>text{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI','Noto Sans',Helvetica,Arial,sans-serif}.mono{font-family:ui-monospace,SFMono-Regular,'SF Mono',Menlo,Consolas,monospace}</style>
+<g class="card" style="animation-delay:0.00s" transform="translate(0 0)">
+<rect x="1" y="1" width="394" height="148" rx="16" fill="#151b23" stroke="#3d444d"/>
+<rect x="22" y="22" width="42" height="42" rx="12" fill="#0ca678" fill-opacity="0.2"/>
+<g transform="translate(31 31) scale(1)" fill="none" stroke="#0ca678" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M13 3v7h6l-8 11v-7H5z"/></g>
+<text x="78" y="49" font-size="17" font-weight="700" fill="#f0f6fc">Fast and self-contained</text>
+<text x="24" y="92" font-size="14" fill="#9198a1">Typst is compiled in-process. No typst binary,</text><text x="24" y="112" font-size="14" fill="#9198a1">no headless browser.</text>
+</g><g class="card" style="animation-delay:0.08s" transform="translate(413 0)">
+<rect x="1" y="1" width="394" height="148" rx="16" fill="#151b23" stroke="#3d444d"/>
+<rect x="22" y="22" width="42" height="42" rx="12" fill="#0ca678" fill-opacity="0.2"/>
+<g transform="translate(31 31) scale(1)" fill="none" stroke="#0ca678" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12l5 5L20 7"/></g>
+<text x="78" y="49" font-size="17" font-weight="700" fill="#f0f6fc">Every template has a contract</text>
+<text x="24" y="92" font-size="14" fill="#9198a1">A JSON Schema beside each .typ file; bad</text><text x="24" y="112" font-size="14" fill="#9198a1">payloads get field-level errors.</text>
+</g><g class="card" style="animation-delay:0.16s" transform="translate(826 0)">
+<rect x="1" y="1" width="394" height="148" rx="16" fill="#151b23" stroke="#3d444d"/>
+<rect x="22" y="22" width="42" height="42" rx="12" fill="#0ca678" fill-opacity="0.2"/>
+<g transform="translate(31 31) scale(1)" fill="none" stroke="#0ca678" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M19.9 13A8 8 0 1 1 18 6.4"/><path d="M20 3v5h-5"/></g>
+<text x="78" y="49" font-size="17" font-weight="700" fill="#f0f6fc">Versioned design packages</text>
+<text x="24" y="92" font-size="14" fill="#9198a1">POST /api/packages publishes a zip as a new</text><text x="24" y="112" font-size="14" fill="#9198a1">immutable version, test-rendered first.</text>
+</g><g class="card" style="animation-delay:0.24s" transform="translate(0 167)">
+<rect x="1" y="1" width="394" height="148" rx="16" fill="#151b23" stroke="#3d444d"/>
+<rect x="22" y="22" width="42" height="42" rx="12" fill="#0ca678" fill-opacity="0.2"/>
+<g transform="translate(31 31) scale(1)" fill="none" stroke="#0ca678" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7V6a2 2 0 0 1 2-2h2M4 17v1a2 2 0 0 0 2 2h2M16 4h2a2 2 0 0 1 2 2v1M16 20h2a2 2 0 0 0 2-2v-1M5 11h1v2H5zM10 11v2M14 11h1v2h-1zM19 11v2"/></g>
+<text x="78" y="49" font-size="17" font-weight="700" fill="#f0f6fc">Barcodes as SVG</text>
+<text x="24" y="92" font-size="14" fill="#9198a1">Code128, Code39, EAN-8 and EAN-13, no key</text><text x="24" y="112" font-size="14" fill="#9198a1">needed.</text>
+</g><g class="card" style="animation-delay:0.32s" transform="translate(413 167)">
+<rect x="1" y="1" width="394" height="148" rx="16" fill="#151b23" stroke="#3d444d"/>
+<rect x="22" y="22" width="42" height="42" rx="12" fill="#0ca678" fill-opacity="0.2"/>
+<g transform="translate(31 31) scale(1)" fill="none" stroke="#0ca678" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="4" width="6" height="6" rx="1"/><rect x="14" y="4" width="6" height="6" rx="1"/><rect x="4" y="14" width="6" height="6" rx="1"/><path d="M14 14h3v3h-3zM20 14v.01M14 20h.01M17 20h3v-3"/></g>
+<text x="78" y="49" font-size="17" font-weight="700" fill="#f0f6fc">QR codes</text>
+<text x="24" y="92" font-size="14" fill="#9198a1">SVG QR codes from any text, for receipts,</text><text x="24" y="112" font-size="14" fill="#9198a1">labels and links.</text>
+</g><g class="card" style="animation-delay:0.40s" transform="translate(826 167)">
+<rect x="1" y="1" width="394" height="148" rx="16" fill="#151b23" stroke="#3d444d"/>
+<rect x="22" y="22" width="42" height="42" rx="12" fill="#0ca678" fill-opacity="0.2"/>
+<g transform="translate(31 31) scale(1)" fill="none" stroke="#0ca678" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M14 3v4a1 1 0 0 0 1 1h4"/><path d="M17 21H7a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h7l5 5v11a2 2 0 0 1-2 2z"/><path d="M9 13h6M9 17h6"/></g>
+<text x="78" y="49" font-size="17" font-weight="700" fill="#f0f6fc">Render history</text>
+<text x="24" y="92" font-size="14" fill="#9198a1">Every render is recorded, so any document can</text><text x="24" y="112" font-size="14" fill="#9198a1">be reprinted later.</text>
+</g><g class="card" style="animation-delay:0.48s" transform="translate(0 334)">
+<rect x="1" y="1" width="394" height="148" rx="16" fill="#151b23" stroke="#3d444d"/>
+<rect x="22" y="22" width="42" height="42" rx="12" fill="#0ca678" fill-opacity="0.2"/>
+<g transform="translate(31 31) scale(1)" fill="none" stroke="#0ca678" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><ellipse cx="12" cy="6" rx="8" ry="3"/><path d="M4 6v6a8 3 0 0 0 16 0V6M4 12v6a8 3 0 0 0 16 0v-6"/></g>
+<text x="78" y="49" font-size="17" font-weight="700" fill="#f0f6fc">Shared template data</text>
+<text x="24" y="92" font-size="14" fill="#9198a1">Store the shop profile or bank details once;</text><text x="24" y="112" font-size="14" fill="#9198a1">they merge into every render.</text>
+</g><g class="card" style="animation-delay:0.56s" transform="translate(413 334)">
+<rect x="1" y="1" width="394" height="148" rx="16" fill="#151b23" stroke="#3d444d"/>
+<rect x="22" y="22" width="42" height="42" rx="12" fill="#0ca678" fill-opacity="0.2"/>
+<g transform="translate(31 31) scale(1)" fill="none" stroke="#0ca678" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21a9 9 0 0 1 0-18c4.97 0 9 3.58 9 8a5 5 0 0 1-5 5h-2.5a1.5 1.5 0 0 0-1 2.6A1.3 1.3 0 0 1 12 21"/><circle cx="7.5" cy="10.5" r="1"/><circle cx="12" cy="7.5" r="1"/><circle cx="16.5" cy="10.5" r="1"/></g>
+<text x="78" y="49" font-size="17" font-weight="700" fill="#f0f6fc">Designs per shop</text>
+<text x="24" y="92" font-size="14" fill="#9198a1">Grant a design family to chosen shops, retire</text><text x="24" y="112" font-size="14" fill="#9198a1">it, or export and reinstall it.</text>
+</g><g class="card" style="animation-delay:0.64s" transform="translate(826 334)">
+<rect x="1" y="1" width="394" height="148" rx="16" fill="#151b23" stroke="#3d444d"/>
+<rect x="22" y="22" width="42" height="42" rx="12" fill="#0ca678" fill-opacity="0.2"/>
+<g transform="translate(31 31) scale(1)" fill="none" stroke="#0ca678" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3a12 12 0 0 0 8.5 3A12 12 0 0 1 12 21 12 12 0 0 1 3.5 6 12 12 0 0 0 12 3"/><path d="M9 12l2 2 4-4"/></g>
+<text x="78" y="49" font-size="17" font-weight="700" fill="#f0f6fc">Careful with images</text>
+<text x="24" y="92" font-size="14" fill="#9198a1">Remote logos are size-capped, time-limited and</text><text x="24" y="112" font-size="14" fill="#9198a1">kept off private addresses.</text>
+</g>
+</svg>
