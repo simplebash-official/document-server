@@ -1,0 +1,177 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "Advance Receipt",
+  "x-document-kind": "advance-receipt",
+  "x-default": true,
+  "description": "Input contract for the Advance Receipt template: the slip a customer gets when they pay money before a bill exists, on A5 or a 58/80 mm receipt roll (`paper`). Strings that do not apply are \"\". See the sibling .json for a worked example.",
+  "type": "object",
+  "additionalProperties": true,
+  "required": [
+    "paper",
+    "advanceNumber",
+    "receivedOn",
+    "receivedAt",
+    "customerName",
+    "jobTicketNumber",
+    "jobKind",
+    "methodLabel",
+    "reference",
+    "note",
+    "receivedByName",
+    "amountCents",
+    "usedCents",
+    "refundedCents",
+    "forfeitedCents",
+    "heldCents",
+    "settlements",
+    "shopTradingName",
+    "shopLegalName",
+    "shopAddressLines",
+    "shopPrimaryPhone",
+    "shopSecondaryPhone",
+    "shopEmail",
+    "shopWebsite"
+  ],
+  "properties": {
+    "paper": {
+      "type": "string",
+      "enum": [
+        "a5",
+        "thermal-58",
+        "thermal-80"
+      ],
+      "description": "A5 sheet or a 58/80 mm receipt roll."
+    },
+    "logoUrl": {
+      "type": "string",
+      "description": "Shop logo as an http(s) URL or data: URI; \"\" for none."
+    },
+    "logoWidth": {
+      "type": "number"
+    },
+    "advanceNumber": {
+      "type": "string",
+      "description": "ADV-000123."
+    },
+    "receivedOn": {
+      "type": "string",
+      "description": "Shop-local day the money was handed over."
+    },
+    "receivedAt": {
+      "type": "string",
+      "description": "Shop-local time the money was handed over."
+    },
+    "customerName": {
+      "type": "string"
+    },
+    "jobTicketNumber": {
+      "type": "string",
+      "description": "REP-000123 or PRN-000123 the advance was taken for; \"\" for none."
+    },
+    "jobKind": {
+      "type": "string",
+      "enum": [
+        "",
+        "repair",
+        "print_job"
+      ]
+    },
+    "methodLabel": {
+      "type": "string",
+      "description": "Cash, Card or Online."
+    },
+    "reference": {
+      "type": "string",
+      "description": "Card slip or transfer reference; \"\" for none."
+    },
+    "note": {
+      "type": "string",
+      "description": "\"\" for none."
+    },
+    "receivedByName": {
+      "type": "string"
+    },
+    "amountCents": {
+      "type": "integer",
+      "minimum": 1,
+      "description": "What was received."
+    },
+    "usedCents": {
+      "type": "integer",
+      "description": "Applied to bills so far."
+    },
+    "refundedCents": {
+      "type": "integer",
+      "description": "Paid back so far."
+    },
+    "forfeitedCents": {
+      "type": "integer",
+      "description": "Kept by the shop."
+    },
+    "heldCents": {
+      "type": "integer",
+      "minimum": 0,
+      "description": "Still held for the customer."
+    },
+    "settlements": {
+      "type": "array",
+      "description": "Refunds, forfeits and a reversal, oldest first; empty for none.",
+      "items": {
+        "type": "object",
+        "additionalProperties": true,
+        "required": [
+          "kindLabel",
+          "date",
+          "time",
+          "amountCents",
+          "reason"
+        ],
+        "properties": {
+          "kindLabel": {
+            "type": "string",
+            "description": "Refunded, Kept by the shop or Cancelled (entered by mistake)."
+          },
+          "date": {
+            "type": "string",
+            "description": "Shop-local day, e.g. 17 Aug 2026."
+          },
+          "time": {
+            "type": "string",
+            "description": "Shop-local time, e.g. 14:32."
+          },
+          "amountCents": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "reason": {
+            "type": "string"
+          }
+        }
+      }
+    },
+    "shopTradingName": {
+      "type": "string"
+    },
+    "shopLegalName": {
+      "type": "string"
+    },
+    "shopAddressLines": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "shopPrimaryPhone": {
+      "type": "string"
+    },
+    "shopSecondaryPhone": {
+      "type": "string"
+    },
+    "shopEmail": {
+      "type": "string"
+    },
+    "shopWebsite": {
+      "type": "string"
+    }
+  }
+}

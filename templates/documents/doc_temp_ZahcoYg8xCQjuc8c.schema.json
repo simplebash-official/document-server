@@ -26,6 +26,24 @@
     "shopAddressLines"
   ],
   "properties": {
+    "payments": {
+      "type": "array",
+      "description": "Every payment on the bill with the day and time it was made, oldest first (optional; empty prints nothing).",
+      "items": {
+        "type": "object",
+        "additionalProperties": true,
+        "required": ["kind", "date", "time", "methodLabel", "amountCents", "reference", "balanceAfterCents"],
+        "properties": {
+          "kind": { "type": "string", "enum": ["payment", "advance", "refund"] },
+          "date": { "type": "string", "description": "Shop-local day, e.g. 17 Aug 2026." },
+          "time": { "type": "string", "description": "Shop-local time, e.g. 14:32." },
+          "methodLabel": { "type": "string", "description": "How it was paid, e.g. Cash or Advance ADV-000007 (Online)." },
+          "amountCents": { "type": "integer", "minimum": 0, "description": "Always positive; a refund is marked by its kind." },
+          "reference": { "type": ["string", "null"], "description": "Card, slip or transfer note, if any." },
+          "balanceAfterCents": { "type": ["integer", "null"], "description": "What the bill still needed after this row; null on a refund." }
+        }
+      }
+    },
     "logoUrl": { "type": "string" },
     "logoWidth": { "type": "number" },
     "invoiceNumber": { "type": "string" },

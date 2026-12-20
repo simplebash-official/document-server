@@ -1,0 +1,37 @@
+{
+  "paper": "a5",
+  "advanceNumber": "ADV-000007",
+  "receivedOn": "01 Aug 2026",
+  "receivedAt": "10:05",
+  "customerName": "Nimal Perera",
+  "jobTicketNumber": "REP-000123",
+  "jobKind": "repair",
+  "methodLabel": "Cash",
+  "reference": "",
+  "note": "",
+  "receivedByName": "Kasun Silva",
+  "amountCents": 500000,
+  "usedCents": 0,
+  "refundedCents": 100000,
+  "forfeitedCents": 0,
+  "heldCents": 400000,
+  "settlements": [
+    {
+      "kindLabel": "Refunded",
+      "date": "03 Aug 2026",
+      "time": "15:20",
+      "amountCents": 100000,
+      "reason": "Customer reduced the work"
+    }
+  ],
+  "shopTradingName": "TechFix Repairs",
+  "shopLegalName": "TechFix Repairs (Pvt) Ltd",
+  "shopAddressLines": [
+    "123 Galle Road",
+    "Colombo 04"
+  ],
+  "shopPrimaryPhone": "011 234 5678",
+  "shopSecondaryPhone": "",
+  "shopEmail": "info@techfixrepairs.lk",
+  "shopWebsite": "techfixrepairs.lk"
+}

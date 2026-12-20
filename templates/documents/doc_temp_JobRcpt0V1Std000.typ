@@ -39,6 +39,12 @@
     ..if job.itemLines.len() > 0 { field("Work planned", "කරන වැඩ", job.itemLines.join(", ")) },
     ..if job.estimateCents != none { field("Estimate", "ඇස්තමේන්තුව", format-money(job.estimateCents)) },
     ..if job.promisedReadyOn != none { field("Ready by", "ලෑස්ති වෙන දිනය", job.promisedReadyOn) },
+    ..for a in job.at("advances", default: ()) {
+      field("Advance paid", "කල් තියා ගෙවූ", [#a.date #a.time · #a.methodLabel · #format-money(a.amountCents)])
+    },
+    ..if job.at("advances", default: ()).len() > 0 and job.estimateCents != none {
+      field("Balance", "ඉතිරි මුදල", strong(format-money(calc.max(job.estimateCents - job.at("heldAdvanceCents", default: 0), 0))))
+    },
   )
 }
 #let job-code(job, size) = qrcode(job.qrData, size: size)

@@ -18,7 +18,17 @@
       "estimateCents": 1850000,
       "promisedReadyOn": "27 Nov 2026",
       "isWarrantyRework": false,
-      "qrData": "REP-000123"
+      "qrData": "REP-000123",
+      "advances": [
+        {
+          "advanceNumber": "ADV-000007",
+          "date": "20 Nov 2026",
+          "time": "14:40",
+          "methodLabel": "Cash",
+          "amountCents": 500000
+        }
+      ],
+      "heldAdvanceCents": 500000
     },
     {
       "ticketNumber": "PRN-000045",
@@ -34,7 +44,9 @@
       "estimateCents": 800000,
       "promisedReadyOn": "25 Nov 2026",
       "isWarrantyRework": false,
-      "qrData": "PRN-000045"
+      "qrData": "PRN-000045",
+      "advances": [],
+      "heldAdvanceCents": 0
     }
   ],
   "estimateTotalCents": 2650000,

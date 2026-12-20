@@ -128,6 +128,44 @@
           "qrData": {
             "type": "string",
             "description": "What this job's QR code holds: its ticket number, which the till scans."
+          },
+          "advances": {
+            "type": "array",
+            "description": "Money the customer already paid for this job, oldest first (optional; empty prints nothing).",
+            "items": {
+              "type": "object",
+              "additionalProperties": true,
+              "required": [
+                "advanceNumber",
+                "date",
+                "time",
+                "methodLabel",
+                "amountCents"
+              ],
+              "properties": {
+                "advanceNumber": {
+                  "type": "string"
+                },
+                "date": {
+                  "type": "string"
+                },
+                "time": {
+                  "type": "string"
+                },
+                "methodLabel": {
+                  "type": "string"
+                },
+                "amountCents": {
+                  "type": "integer",
+                  "minimum": 1
+                }
+              }
+            }
+          },
+          "heldAdvanceCents": {
+            "type": "integer",
+            "minimum": 0,
+            "description": "What is still held for this job's customer out of those advances (optional)."
           }
         }
       }

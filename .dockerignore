@@ -17,3 +17,6 @@ raw/
 tests/
 Makefile
 *.md
+
+# README images, not needed in the image
+docs/readme

@@ -61,6 +61,26 @@
   "dueDate": "2026-09-30",
   "amountPaidCents": 400000,
   "balanceDueCents": 700000,
+  "payments": [
+    {
+      "kind": "advance",
+      "date": "01 Aug 2026",
+      "time": "10:05",
+      "methodLabel": "Advance ADV-000007 (Cash)",
+      "amountCents": 250000,
+      "reference": null,
+      "balanceAfterCents": 850000
+    },
+    {
+      "kind": "payment",
+      "date": "17 Aug 2026",
+      "time": "14:32",
+      "methodLabel": "Card",
+      "amountCents": 150000,
+      "reference": "Card ending 4242",
+      "balanceAfterCents": 700000
+    }
+  ],
   "warrantyText": "All repairs carry a 30-day warranty on parts and labor.",
   "footerText": "Thank you for your business!",
   "shopTradingName": "TechFix Repairs",

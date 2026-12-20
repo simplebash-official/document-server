@@ -33,14 +33,16 @@
     "cashSalesCents": 1150000,
     "payInCents": 50000,
     "payOutCents": 30000,
+    "cashAdvancesCents": 150000,
+    "cashAdvanceRefundsCents": 30000,
     "cashRefundsCents": 50000,
     "ownerWithdrawalsCents": 100000,
     "cashDropsCents": 700000,
-    "expectedCashCents": 520000,
-    "countedCashCents": 520000,
+    "expectedCashCents": 640000,
+    "countedCashCents": 640000,
     "varianceCents": 0,
     "closingFloatCents": 200000,
-    "safeDepositCents": 320000
+    "safeDepositCents": 440000
   },
   "cashMovements": [
     {
@@ -94,10 +96,36 @@
     "Colombo 03, Sri Lanka"
   ],
   "movementSummary": [
-    { "movementType": "petty_expense", "direction": "out", "categoryName": "Tea and refreshments", "count": 2, "totalCents": 150000 },
-    { "movementType": "add_cash", "direction": "in", "categoryName": "Change float top-up", "count": 1, "totalCents": 500000 }
+    {
+      "movementType": "petty_expense",
+      "direction": "out",
+      "categoryName": "Tea and refreshments",
+      "count": 2,
+      "totalCents": 150000
+    },
+    {
+      "movementType": "add_cash",
+      "direction": "in",
+      "categoryName": "Change float top-up",
+      "count": 1,
+      "totalCents": 500000
+    }
   ],
   "shopPrimaryPhone": "+94 11 234 5678",
   "shopSecondaryPhone": "+94 77 123 4567",
-  "generatedAt": "21 Oct 2026 18:02"
+  "generatedAt": "21 Oct 2026 18:02",
+  "advances": [
+    {
+      "method": "cash",
+      "count": 2,
+      "receivedCents": 150000,
+      "refundedCents": 30000
+    },
+    {
+      "method": "online",
+      "count": 1,
+      "receivedCents": 80000,
+      "refundedCents": 0
+    }
+  ]
 }

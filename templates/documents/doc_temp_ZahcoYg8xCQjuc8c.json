@@ -17,6 +17,26 @@
   "tenderedAmountCents": 400000,
   "amountPaidCents": 400000,
   "balanceDueCents": 700000,
+  "payments": [
+    {
+      "kind": "advance",
+      "date": "01 Aug 2026",
+      "time": "10:05",
+      "methodLabel": "Advance ADV-000007 (Cash)",
+      "amountCents": 250000,
+      "reference": null,
+      "balanceAfterCents": 850000
+    },
+    {
+      "kind": "payment",
+      "date": "17 Aug 2026",
+      "time": "14:32",
+      "methodLabel": "Card",
+      "amountCents": 150000,
+      "reference": "Card ending 4242",
+      "balanceAfterCents": 700000
+    }
+  ],
   "changeDueCents": 0,
   "items": [
     {

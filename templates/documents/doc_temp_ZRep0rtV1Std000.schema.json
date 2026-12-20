@@ -64,6 +64,8 @@
         "cashSalesCents",
         "payInCents",
         "payOutCents",
+        "cashAdvancesCents",
+        "cashAdvanceRefundsCents",
         "cashRefundsCents",
         "ownerWithdrawalsCents",
         "cashDropsCents",
@@ -78,6 +80,8 @@
         "cashSalesCents": { "type": "integer" },
         "payInCents": { "type": "integer" },
         "payOutCents": { "type": "integer" },
+        "cashAdvancesCents": { "type": "integer", "description": "Cash taken in as customer advances (+); advance money is not sales." },
+        "cashAdvanceRefundsCents": { "type": "integer", "description": "Cash paid back out as refunded advances (-)." },
         "cashRefundsCents": { "type": "integer" },
         "ownerWithdrawalsCents": { "type": "integer" },
         "cashDropsCents": { "type": "integer" },
@@ -109,6 +113,21 @@
           "recipientOrSource": { "type": "string" },
           "recordedByNameSnapshot": { "type": "string" },
           "createdAt": { "type": "string" }
+        }
+      }
+    },
+    "advances": {
+      "type": "array",
+      "description": "Customer advances the shift took in and paid back, by payment method (money paid before a bill exists is not sales). Optional: empty when there were none.",
+      "items": {
+        "type": "object",
+        "additionalProperties": true,
+        "required": ["method", "count", "receivedCents", "refundedCents"],
+        "properties": {
+          "method": { "type": "string", "enum": ["cash", "card", "online"] },
+          "count": { "type": "integer" },
+          "receivedCents": { "type": "integer" },
+          "refundedCents": { "type": "integer" }
         }
       }
     },

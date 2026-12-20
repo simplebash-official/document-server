@@ -106,6 +106,8 @@
   [Cash Sales (+)], [+#format-money(recon.cashSalesCents)],
   [Pay-Ins (+)], [+#format-money(recon.payInCents)],
   [Pay-Outs (Expenses) (-)], [-#format-money(recon.payOutCents)],
+  [Customer Advances Taken (+)], [+#format-money(recon.cashAdvancesCents)],
+  [Advances Paid Back (-)], [-#format-money(recon.cashAdvanceRefundsCents)],
   [Cash Refunds (-)], [-#format-money(recon.cashRefundsCents)],
   [Owner Withdrawals (-)], [-#format-money(recon.ownerWithdrawalsCents)],
   [Cash Drops to Safe (-)], [-#format-money(recon.cashDropsCents)],
@@ -117,6 +119,19 @@
   [Retained Closing Float], format-money(recon.closingFloatCents),
   [Safe Deposit / Bank], format-money(recon.safeDepositCents),
 )
+
+#let advances = data.at("advances", default: ())
+#if advances.len() > 0 [
+  #v(8pt)
+  #text(size: 11pt, strong[Customer Advances (not sales)])
+  #v(2pt)
+  #table(
+    columns: (1fr, auto, auto, auto),
+    stroke: 0.5pt + gray,
+    [*Paid by*], [*Count*], [*Received*], [*Paid back*],
+    ..advances.map(a => (upper(a.method), str(a.count), format-money(a.receivedCents), format-money(a.refundedCents))).flatten(),
+  )
+]
 
 #if data.cashMovements.len() > 0 [
   #v(8pt)

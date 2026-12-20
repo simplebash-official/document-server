@@ -52,6 +52,7 @@ async fn list_templates_returns_every_bundled_template_with_type_and_expected_da
         vec![
             "A4 Invoice",
             "A4 Invoice Modern",
+            "Advance Receipt",
             "Analytics Report",
             "Credit Note",
             "Job Receipt",
@@ -175,7 +176,7 @@ async fn list_templates_filters_by_type() {
     let (status, json) = get(&app, "/api/templates?type=document", None).await;
     assert_eq!(status, StatusCode::OK);
     let templates = json["data"]["templates"].as_array().unwrap();
-    assert_eq!(templates.len(), 9);
+    assert_eq!(templates.len(), 10);
     assert!(templates.iter().all(|t| t["type"] == "document"));
 
     let (status, json) = get(&app, "/api/templates?type=label", None).await;
