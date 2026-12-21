@@ -63,7 +63,7 @@
     "customerAddress": { "type": "string" },
     "paymentMethod": {
       "type": "string",
-      "enum": ["cash", "card", "online", "split", "credit"]
+      "enum": ["cash", "card", "online", "split", "credit", "advance"]
     },
     "cardLast4": { "type": "string" },
     "cardRef": { "type": "string" },

@@ -89,7 +89,7 @@
     "totalCents": { "type": "integer" },
     "paymentMethod": {
       "type": "string",
-      "enum": ["cash", "card", "online", "split", "credit"]
+      "enum": ["cash", "card", "online", "split", "credit", "advance"]
     },
     "tenderedAmountCents": { "type": "integer" },
     "changeDueCents": { "type": "integer" },
