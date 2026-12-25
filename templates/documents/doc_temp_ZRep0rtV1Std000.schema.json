@@ -41,6 +41,7 @@
     "grossSalesCents": { "type": "integer" },
     "returnsCents": { "type": "integer" },
     "netSalesCents": { "type": "integer" },
+    "creditRepaymentsCents": { "type": "integer" },
     "discountCents": { "type": "integer" },
     "totalInvoicesCount": { "type": "integer" },
     "paymentMethods": {

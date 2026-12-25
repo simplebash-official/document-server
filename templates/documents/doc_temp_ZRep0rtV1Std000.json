@@ -9,6 +9,7 @@
   "grossSalesCents": 1850000,
   "returnsCents": 50000,
   "netSalesCents": 1800000,
+  "creditRepaymentsCents": 100000,
   "discountCents": 25000,
   "totalInvoicesCount": 24,
   "paymentMethods": [
@@ -26,6 +27,11 @@
       "method": "online",
       "count": 2,
       "totalCents": 150000
+    },
+    {
+      "method": "credit",
+      "count": 2,
+      "totalCents": 100000
     }
   ],
   "cashReconciliation": {

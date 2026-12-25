@@ -12,6 +12,7 @@
   grossSalesCents: 0,
   returnsCents: 0,
   netSalesCents: 0,
+  creditRepaymentsCents: 0,
   discountCents: 0,
   totalInvoicesCount: 0,
   paymentMethods: (),
@@ -93,6 +94,11 @@
     str(pm.count),
     format-money(pm.totalCents),
   )).flatten(),
+  // A repaid bill is under both CREDIT and the method that paid it; this line makes
+  // the rows add up to Gross Sales.
+  ..if data.creditRepaymentsCents > 0 {
+    ([Less: credit bill repayments], [], [-#format-money(data.creditRepaymentsCents)])
+  },
 )
 #v(8pt)
 
